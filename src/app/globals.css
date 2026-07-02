@@ -1,0 +1,316 @@
+@import "tailwindcss";
+
+/* ============================================================
+   VELOX DESIGN SYSTEM
+   ============================================================ */
+
+@theme {
+  --color-void: #050506;
+  --color-surface: #0c0c0f;
+  --color-white: #f0f0f2;
+  --color-supercar: #c9a84c;
+  --color-apex: #e8002d;
+  --color-neutral: #8a8a96;
+
+  --font-display: "Bebas Neue", sans-serif;
+  --font-heading: "Syne", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-data: "JetBrains Mono", monospace;
+}
+
+:root {
+  --void: #050506;
+  --surface: #0c0c0f;
+  --glass: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.07);
+  --white: #f0f0f2;
+  --neutral: #8a8a96;
+
+  --supercar: #c9a84c;
+  --supercar-glow: rgba(201, 168, 76, 0.25);
+  --apex: #e8002d;
+  --apex-glow: rgba(232, 0, 45, 0.25);
+
+  /* live accent — animated by world transition */
+  --accent: #c9a84c;
+  --accent-glow: rgba(201, 168, 76, 0.25);
+  --accent-r: 201;
+  --accent-g: 168;
+  --accent-b: 76;
+
+  --transition-accent: 1200ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+html[data-world="apex"] {
+  --accent: #e8002d;
+  --accent-glow: rgba(232, 0, 45, 0.25);
+  --accent-r: 232;
+  --accent-g: 0;
+  --accent-b: 45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--void);
+  color: var(--white);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  cursor: none;
+}
+@media (max-width: 1024px), (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--void);
+}
+
+/* ---- scrollbar ---- */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* ============================================================
+   TYPOGRAPHY UTILITIES
+   ============================================================ */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+.font-heading {
+  font-family: var(--font-heading);
+}
+.font-data {
+  font-family: var(--font-data);
+}
+
+.display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 11vw, 10rem);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+}
+.h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
+}
+.h2 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 2rem;
+  letter-spacing: -0.01em;
+}
+.body {
+  font-size: 1rem;
+  line-height: 1.7;
+  font-weight: 300;
+  color: var(--neutral);
+}
+.caption {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--neutral);
+}
+
+/* ============================================================
+   TEXTURES (CSS only)
+   ============================================================ */
+.tex-carbon {
+  background-color: #0a0a0c;
+  background-image: repeating-conic-gradient(
+    from 45deg,
+    #131316 0deg 90deg,
+    #0a0a0c 90deg 180deg
+  );
+  background-size: 6px 6px;
+}
+.tex-brushed {
+  background: linear-gradient(180deg, #16161a, #0d0d10);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.02) 0px,
+    rgba(255, 255, 255, 0.02) 0.5px,
+    transparent 0.5px,
+    transparent 2px
+  );
+}
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--border);
+}
+
+/* ============================================================
+   ACCENT HELPERS
+   ============================================================ */
+.accent-text {
+  color: var(--accent);
+  transition: color var(--transition-accent);
+}
+.accent-bg {
+  background: var(--accent);
+  transition: background var(--transition-accent);
+}
+.accent-border {
+  border-color: var(--accent);
+  transition: border-color var(--transition-accent);
+}
+.accent-glow {
+  box-shadow: 0 0 40px var(--accent-glow);
+  transition: box-shadow var(--transition-accent);
+}
+
+/* ============================================================
+   FOCUS / A11Y
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes pulse-line {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scaleX(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+@keyframes heartbeat {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+.scanlines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 5;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ============================================================
+   FORM CONTROLS
+   ============================================================ */
+.velox-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 0.6rem 0.2rem;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  outline: none;
+  transition: border-color 0.3s;
+}
+.velox-input::placeholder {
+  color: rgba(138, 138, 150, 0.5);
+}
+.velox-input:focus {
+  border-color: var(--accent);
+}
+
+input[type="range"].velox-fader {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+input[type="range"].velox-fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+  cursor: none;
+}
+input[type="range"].velox-fader::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+}
